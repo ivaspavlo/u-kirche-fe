@@ -1,0 +1,12 @@
+@use 'mixins';
+
+.info {
+  display: flex;
+  flex-direction: column;
+  padding: 5rem 1.5rem;
+  background-color: var(--white);
+
+  &__subtitle {
+    display: flex;
+  }
+}

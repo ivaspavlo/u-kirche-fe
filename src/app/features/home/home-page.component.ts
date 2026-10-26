@@ -3,10 +3,11 @@ import { DialogModule } from 'primeng/dialog';
 import { HeaderComponent } from '@app/components';
 
 import { HeroComponent } from './components';
+import { InfoComponent } from './components';
 
 @Component({
     selector: 'app-home-page',
-    imports: [DialogModule, HeroComponent, HeaderComponent],
+    imports: [DialogModule, HeroComponent, HeaderComponent, InfoComponent],
     templateUrl: './home-page.component.html',
     styleUrl: './home-page.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush

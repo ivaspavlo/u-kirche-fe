@@ -1,0 +1,7 @@
+@use 'mixins';
+
+.title {
+  display: flex;
+  flex-direction: column;
+  border-left: 2rem solid var(--accent-yellow);
+}
