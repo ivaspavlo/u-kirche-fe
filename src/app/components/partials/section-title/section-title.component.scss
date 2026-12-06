@@ -1,0 +1,82 @@
+@use 'mixins';
+
+.section-title {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+
+  &__content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  &__title-text {
+    color: var(--black);
+    display: flex;
+  }
+
+  &__subtitle {
+    color: var(--accent-brown);
+    gap: 0.25rem;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  &__subtitle-text {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  &__icon {
+    display: flex;
+  }
+
+  &--desktop {
+    min-height: 120px;
+    border-left: 1.875rem solid var(--accent-yellow);
+    display: none;
+
+    @include mixins.lg {
+      display: flex;
+    }
+
+    .section-title__content {
+      margin-left: 1.25rem;
+    }
+
+    .section-title__title-text {
+      font-size: 2.5rem;
+      font-weight: bold;
+    }
+
+    .section-title__subtitle {
+      font-size: 1rem;
+    }
+  }
+
+  &--mobile {
+    min-height: 70px;
+    border-left: 1rem solid var(--accent-yellow);
+    display: flex;
+
+    @include mixins.lg {
+      display: none;
+    }
+
+    .section-title__content {
+      margin-left: 0.625rem;
+    }
+
+    .section-title__title-text {
+      font-size: 1.25rem;
+      font-weight: bold;
+    }
+
+    .section-title__subtitle {
+      font-size: 0.75rem;
+    }
+  }
+}

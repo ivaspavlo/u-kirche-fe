@@ -10,7 +10,8 @@ import { ContentApiService } from '@app/services/api/content-api.service';
 
 import { LanguageOptions, NavButtons } from './header.constant';
 import { ILangDropdownOption } from './header.interfaces';
-import { HamburgerComponent } from '../hamburger/hamburger.component';
+
+import { HamburgerComponent } from '../partials/hamburger/hamburger.component';
 
 @Component({
     selector: 'app-header',
