@@ -13,13 +13,12 @@
   justify-content: center;
 
   &__content {
-    min-width: var(--header-min-width);
     gap: 0.5rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    @include mixins.lg {
+    @include mixins.md {
       gap: 1rem;
     }
   }
@@ -38,7 +37,7 @@
     cursor: pointer;
 
     @include mixins.focus-visible;
-    @include mixins.lg {
+    @include mixins.md {
       width: 5rem;
       height: 5rem;
     }
@@ -50,11 +49,15 @@
   }
 
   &__buttons {
-    gap: 2rem;
+    gap: 0.5rem;
     display: none;
 
-    @include mixins.lg {
+    @include mixins.md {
       display: flex;
+    }
+
+    @include mixins.lg {
+      gap: 2rem;
     }
   }
 
@@ -80,8 +83,12 @@
   }
 
   &__donate {
-    display: flex;
+    display: none;
     flex-shrink: 0;
+
+    @include mixins.md {
+      display: flex;
+    }
 
     &--mobile {
       width: 200px;
@@ -91,9 +98,19 @@
   &__actions {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1rem;
 
-    @include mixins.lg {
+    > .ddl {
+      --p-select-color: var(--black);
+      --white: var(--black); // The shared dropdown arrow uses this token.
+
+      @include mixins.md {
+        --p-select-color: inherit;
+        --white: inherit;
+      }
+    }
+
+    @include mixins.md {
       gap: 1rem;
     }
   }
@@ -102,7 +119,7 @@
     display: flex;
     z-index: calc(var(--p-dialog-mask-z-index, 1101) + 1);
 
-    @include mixins.lg {
+    @include mixins.md {
       display: none;
     }
   }
@@ -148,25 +165,5 @@
   &__item {
     list-style-type: disc;
     list-style-position: inside;
-  }
-}
-
-.menu-social {
-  width: 100%;
-  padding: 0 2rem;
-  display: flex;
-  justify-content: center;
-
-  &__content {
-    border-top: 1px solid var(--white);
-    padding: 1rem 2rem;
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-  }
-
-  &__icon {
-    width: 24px;
-    height: 24px;
   }
 }

@@ -14,7 +14,9 @@
         "next-service": "Next worship service",
         "how-to-find": "How to find us?",
         "visit-us": "Visit us",
-        "schedule": "Schedule"
+        "schedule": "Schedule",
+        "location": "Location",
+        "latest-news": "Latest news"
     },
     "location": {
         "vienna": "Vienna",
@@ -64,5 +66,6 @@
         "november": "November",
         "december": "December"
     },
-    "date_format_full": "{{month}} {{day}}, {{weekday}} {{time}}"
+    "date_format_full": "{{month}} {{day}}, {{weekday}} {{time}}",
+    "date_format_short": "{{month}} {{day}}, {{year}}"
 }

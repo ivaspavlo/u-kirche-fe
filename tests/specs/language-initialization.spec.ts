@@ -15,7 +15,7 @@ test.describe('language initialization', () => {
         await page.goto('/');
 
         await expect(page.locator('html')).toHaveAttribute('lang', 'ua');
-        await expect(page.locator('h1')).toContainText('Українська Православна Парафія Святих');
+        await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(/Українська Православна Парафія Святих/);
         await expect(page.getByText('Новини', { exact: true }).first()).toBeVisible();
     });
 });

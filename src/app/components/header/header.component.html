@@ -43,67 +43,59 @@
           class="header__donate"
         ></p-button>
 
-        <app-hamburger (toggle)="onHamburgerToggle($event)" class="header__hamburger"></app-hamburger>
-
-        <p-dialog
-          [modal]="true"
-          [closeOnEscape]="true"
-          [draggable]="false"
-          [keepInViewport]="true"
-          [showHeader]="false"
-          [unstyled]="true"
-          [(visible)]="isHamburgerMenuVisible"
-        >
-          <div class="menu">
-            <div class="menu__content">
-              <img src="assets/img/cross.svg" alt="Hamburger menu" class="menu__cross" />
-
-              <ul class="menu__list">
-                @for (button of navButtons; track $index) {
-                  <li class="menu__item">
-                    <button
-                      class="header__button header__button--mobile"
-                      type="button"
-                      [attr.aria-label]="button.label"
-                      (click)="onNavButtonClick($index)"
-                      (keydown.enter)="onNavButtonClick($index)"
-                      (keydown.space)="onNavButtonClick($index)"
-                    >
-                      {{ 'header.' + button.label | translate }}
-                    </button>
-                  </li>
-                }
-              </ul>
-
-              <p-button
-                (click)="onDonate()"
-                [label]="'header.donate' | translate"
-                [outlined]="true"
-                [fluid]="true"
-                icon="pi pi-heart"
-                iconPos="left"
-                type="button"
-                size="large"
-                class="header__donate--mobile"
-              ></p-button>
-
-              <div class="menu-social">
-                <div class="menu-social__content">
-                  @for (item of socialItems; track $index) {
-                    <a [href]="item.url" target="_blank" rel="noopener noreferrer">
-                      <p-button variant="text">
-                        <ng-template #icon>
-                          <img alt="dropdown icon" [src]="item.img" class="menu-social__icon" />
-                        </ng-template>
-                      </p-button>
-                    </a>
-                  }
-                </div>
-              </div>
-            </div>
-          </div>
-        </p-dialog>
+        <app-hamburger
+          (toggle)="onHamburgerToggle($event)"
+          [isOn]="isHamburgerMenuVisible"
+          class="header__hamburger"
+        ></app-hamburger>
       </div>
     </div>
   </div>
+
+  <p-dialog
+    [modal]="true"
+    [closeOnEscape]="true"
+    [draggable]="false"
+    [keepInViewport]="true"
+    [showHeader]="false"
+    [unstyled]="true"
+    [(visible)]="isHamburgerMenuVisible"
+  >
+    <div class="menu">
+      <div class="menu__content">
+        <img src="assets/img/cross.svg" alt="Hamburger menu" class="menu__cross" />
+
+        <ul class="menu__list">
+          @for (button of navButtons; track $index) {
+            <li class="menu__item">
+              <button
+                class="header__button header__button--mobile"
+                type="button"
+                [attr.aria-label]="button.label"
+                (click)="onNavButtonClick($index)"
+                (keydown.enter)="onNavButtonClick($index)"
+                (keydown.space)="onNavButtonClick($index)"
+              >
+                {{ 'header.' + button.label | translate }}
+              </button>
+            </li>
+          }
+        </ul>
+
+        <p-button
+          (click)="onDonate()"
+          [label]="'header.donate' | translate"
+          [outlined]="true"
+          [fluid]="true"
+          icon="pi pi-heart"
+          iconPos="left"
+          type="button"
+          size="large"
+          class="header__donate--mobile"
+        ></p-button>
+
+        <app-social />
+      </div>
+    </div>
+  </p-dialog>
 </header>

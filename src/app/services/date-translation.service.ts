@@ -45,6 +45,16 @@ export class DateTranslationService {
         return `${hours}:${minutes}`;
     }
 
+    // "March 17, 2024" / "17. März 2024" / "17 березня 2024"
+    formatDate(date: Date): string {
+        return this.translate.instant('date_format_short', {
+            month: this.getMonth(date),
+            monthGenitive: this.getMonthGenitive(date),
+            day: date.getDate(),
+            year: date.getFullYear()
+        });
+    }
+
     // "January 19, Sunday 11:00" / "19 січня, неділя 11:00"
     formatFull(date: Date): string {
         return this.translate.instant('date_format_full', {

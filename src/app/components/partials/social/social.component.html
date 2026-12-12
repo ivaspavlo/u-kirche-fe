@@ -1,0 +1,11 @@
+<div class="social">
+  @for (item of socialItems; track item.label) {
+    <a [href]="item.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="item.label">
+      <p-button variant="text">
+        <ng-template #icon>
+          <img [alt]="item.label" [src]="item.img" class="social__icon" />
+        </ng-template>
+      </p-button>
+    </a>
+  }
+</div>

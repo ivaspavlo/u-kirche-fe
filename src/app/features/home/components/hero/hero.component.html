@@ -1,9 +1,208 @@
 <section class="hero">
-  <video class="hero__video" autoplay muted loop>
-    <source src="/assets/videos/temp-video-bg.mp4" type="video/mp4" />
-  </video>
+  <div class="hero-mobile">
+    <div class="hero-mobile__content">
+      <img class="hero-mobile__saints" src="/assets/img/saints-black.svg" alt="Saints image" />
 
-  <app-hero-desktop />
+      <div class="mobile-info-block">
+        <img
+          class="mobile-info-block__bg-image"
+          src="/assets/img/hero-mobile-bg-image.svg"
+          alt="Background church image"
+        />
 
-  <app-hero-mobile />
+        <h1 class="mobile-info-block__title"><ng-container *ngTemplateOutlet="titleLines" /></h1>
+
+        <img class="mobile-info-block__cross" src="/assets/img/cross.svg" alt="Cross image" />
+
+        <div class="hero-mobile__width-wrapper">
+          <div class="hero-mobile-event">
+            <h4 class="hero-mobile-event__title">
+              <i class="hero-mobile-event__icon pi pi-bell" aria-hidden="true"></i>
+
+              <span>{{ 'hero.next-service' | translate }}</span>
+            </h4>
+
+            <p-select
+              class="ddl hero-mobile__location-select"
+              [(ngModel)]="selectedLocation"
+              (onChange)="onLocationSelect($event.value)"
+              [options]="locations"
+              optionLabel="label"
+            >
+              <ng-template #selectedItem let-location>
+                <span class="ddl__item">{{ location.label | translate | titlecase }}</span>
+              </ng-template>
+
+              <ng-template #item let-location>
+                <span class="ddl__item">{{ location.label | translate | titlecase }}</span>
+              </ng-template>
+            </p-select>
+
+            <div class="hero-mobile-event__columns">
+              <div class="hero-mobile-event__column">
+                <h5 class="hero-mobile-address">{{ selectedLocation.address | translate }}</h5>
+
+                <h6 class="hero-mobile-address hero-mobile-address--de">{{ selectedLocation.addressDe }}</h6>
+              </div>
+
+              <span class="hero-mobile-event__divider" aria-hidden="true"></span>
+
+              <div class="hero-mobile-event__column">
+                <h3 class="hero-mobile-event__day">
+                  <span>{{ dateTranslate.formatFull(currentDate) }}</span>
+
+                  <span class="hero-mobile-event__day">{{ 'Event Name Extended' }}</span>
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-mobile-controls">
+            <p-button
+              [label]="'hero.location' | translate"
+              [outlined]="true"
+              [fluid]="true"
+              icon="pi pi-map-marker"
+              iconPos="left"
+              type="button"
+              size="large"
+              styleClass="button-white"
+              class="hero-mobile-controls__button"
+            ></p-button>
+
+            <p-button
+              [label]="'hero.schedule' | translate"
+              [outlined]="true"
+              [fluid]="true"
+              icon="pi pi-calendar"
+              iconPos="left"
+              type="button"
+              size="large"
+              styleClass="button-white"
+              class="hero-mobile-controls__button"
+            ></p-button>
+          </div>
+
+          <div class="hero-mobile-news">
+            <h4 class="hero-mobile-event__title">
+              <i class="hero-mobile-event__icon pi pi-star" aria-hidden="true"></i>
+
+              <span>{{ 'hero.latest-news' | translate }}</span>
+            </h4>
+
+            <div class="mobile-news-headline">
+              <p class="mobile-news-headline__date">{{ dateTranslate.formatDate(currentDate) }}</p>
+
+              <a href="#" class="mobile-news-headline__link"
+                >Lorem ipsum dolor sit amet consectetur adipisicing elit. Sint, reprehenderit incidunt numquam quam
+                molestias quisquam natus non consequatur iure obcaecati, suscipit nemo in minus recusandae! Dolorem eius
+                excepturi commodi quo.</a
+              >
+            </div>
+          </div>
+
+          <app-social class="mobile-social" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-desktop">
+    <video class="hero-desktop__video" autoplay muted loop>
+      <source src="/assets/videos/temp-video-bg.mp4" type="video/mp4" />
+    </video>
+
+    <div class="hero-desktop__content">
+      <img class="hero-desktop__cross" src="/assets/img/cross.svg" alt="Cross image" />
+
+      <h1 class="hero-desktop__title">
+        <ng-container *ngTemplateOutlet="titleLines" />
+      </h1>
+
+      <img class="hero-desktop__saints" src="/assets/img/saints-white.svg" alt="Saints image" />
+
+      <div class="desktop-info-block">
+        <h4 class="desktop-info-block__title">
+          <i class="desktop-info-block__icon pi pi-bell" aria-hidden="true"></i>
+          <span>{{ 'hero.next-service' | translate }}</span>
+        </h4>
+
+        <div class="desktop-info-block__content">
+          <div class="hero-desktop__location">
+            <p-select
+              class="ddl hero-desktop__location-select"
+              [(ngModel)]="selectedLocation"
+              (onChange)="onLocationSelect($event.value)"
+              [options]="locations"
+              optionLabel="label"
+            >
+              <ng-template #selectedItem let-location>
+                <span class="ddl__item">{{ location.label | translate | titlecase }}</span>
+              </ng-template>
+
+              <ng-template #item let-location>
+                <span class="ddl__item">{{ location.label | translate | titlecase }}</span>
+              </ng-template>
+            </p-select>
+
+            <div class="hero-desktop-address">
+              <div class="hero-desktop-address__group">
+                <h5 class="hero-desktop-address__title">{{ selectedLocation.address | translate }}</h5>
+
+                <h6 class="hero-desktop-address__title--de">{{ selectedLocation.addressDe }}</h6>
+              </div>
+
+              <p-button
+                [label]="'hero.how-to-find' | translate"
+                link
+                icon="pi pi-map-marker"
+                iconPos="right"
+                class="hero-desktop__link-button"
+              ></p-button>
+            </div>
+          </div>
+
+          <div class="hero-desktop__divider-container">
+            <p-divider layout="horizontal" class="hero-desktop__divider hero-desktop__divider--horizontal" />
+
+            <p-divider layout="vertical" class="hero-desktop__divider hero-desktop__divider--vertical" />
+          </div>
+
+          <div class="hero-desktop__event">
+            <h3 class="hero-desktop-event-date">
+              <span>{{ dateTranslate.formatFull(currentDate) }}</span>
+
+              <span class="hero-desktop-event-date__subtitle">{{ 'Event Name Extended' }}</span>
+            </h3>
+
+            <div class="hero-desktop__event-controls">
+              <p-button
+                [label]="'hero.schedule' | translate"
+                link
+                icon="pi pi-map-marker"
+                iconPos="right"
+                class="hero-desktop__link-button"
+              ></p-button>
+
+              <p-button
+                (onClick)="onVisitUsClick()"
+                (keydown.enter)="onVisitUsClick()"
+                (keydown.space)="onVisitUsClick()"
+                [label]="'hero.visit-us' | translate"
+                [outlined]="true"
+                [fluid]="true"
+                type="button"
+                size="large"
+              ></p-button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
+
+<ng-template #titleLines>
+  <span>{{ 'hero.title.first' | translate }}</span>
+  <span>{{ 'hero.title.second' | translate }}</span>
+</ng-template>

@@ -14,7 +14,9 @@
         "next-service": "Nächster Gottesdienst",
         "how-to-find": "Wie finden Sie uns?",
         "visit-us": "Besuchen Sie uns",
-        "schedule": "Zeitplan"
+        "schedule": "Zeitplan",
+        "location": "Standort",
+        "latest-news": "Aktuelle Nachrichten"
     },
     "location": {
         "vienna": "Wien",
@@ -64,5 +66,6 @@
         "november": "November",
         "december": "Dezember"
     },
-    "date_format_full": "{{day}}. {{month}}, {{weekday}} {{time}}"
+    "date_format_full": "{{day}}. {{month}}, {{weekday}} {{time}}",
+    "date_format_short": "{{day}}. {{month}} {{year}}"
 }

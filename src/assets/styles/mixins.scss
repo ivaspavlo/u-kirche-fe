@@ -1,69 +1,75 @@
 // Utility functions
 
 @function stripUnit($value) {
-    @return $value / ($value * 0 + 1);
+  @return $value / ($value * 0 + 1);
 }
 
 @function rem($pxValue) {
-    @return #{stripUnit($pxValue) / stripUnit(16px)}rem;
+  @return #{stripUnit($pxValue) / stripUnit(16px)}rem;
 }
 
 // Mixin for background images with flexible options
 
 @mixin bg-img($img: '', $bg-repeat: no-repeat, $bg-pos: center, $bg-color: transparent, $bg-size: cover) {
-    @if $img != '' {
-        background-image: url('#{$img}');
-    }
+  @if $img != '' {
+    background-image: url('#{$img}');
+  }
 
-    background-size: $bg-size;
-    background-repeat: $bg-repeat;
-    background-position: $bg-pos;
-    background-color: $bg-color;
+  background-size: $bg-size;
+  background-repeat: $bg-repeat;
+  background-position: $bg-pos;
+  background-color: $bg-color;
 }
 
-// Responsiveness mixins using PrimeFlex breakpoints
+// Project xs breakpoint, followed by the PrimeFlex breakpoints
+
+@mixin xs {
+  @media only screen and (min-width: 400px) {
+    @content;
+  }
+}
 
 @mixin sm {
-    @media only screen and (min-width: 576px) {
-        @content;
-    }
+  @media only screen and (min-width: 576px) {
+    @content;
+  }
 }
 
 @mixin md {
-    @media only screen and (min-width: 768px) {
-        @content;
-    }
+  @media only screen and (min-width: 768px) {
+    @content;
+  }
 }
 
 @mixin lg {
-    @media only screen and (min-width: 992px) {
-        @content;
-    }
+  @media only screen and (min-width: 992px) {
+    @content;
+  }
 }
 
 @mixin xl {
-    @media only screen and (min-width: 1200px) {
-        @content;
-    }
+  @media only screen and (min-width: 1200px) {
+    @content;
+  }
 }
 
 @mixin xxl {
-    @media only screen and (min-width: 1400px) {
-        @content;
-    }
+  @media only screen and (min-width: 1400px) {
+    @content;
+  }
 }
 
 // Accessibility mixin for focus-visible states
 
 @mixin focus-visible {
-    &:focus-visible {
-        outline: 0;
-        box-shadow: 0 0 0 3px color-mix(in srgb, var(--p-button-outlined-primary-border-color) 20%, transparent);
-        border-radius: calc(var(--p-button-border-radius) + 2px);
-        @content;
-    }
+  &:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--p-button-outlined-primary-border-color) 20%, transparent);
+    border-radius: calc(var(--p-button-border-radius) + 2px);
+    @content;
+  }
 
-    &:focus:not(:focus-visible) {
-        outline: none;
-    }
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
 }
