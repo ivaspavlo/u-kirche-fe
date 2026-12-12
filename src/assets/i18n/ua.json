@@ -14,7 +14,9 @@
         "next-service": "Наступне богослужіння",
         "how-to-find": "Як нас знайти?",
         "visit-us": "Відвідайте нас",
-        "schedule": "Розклад"
+        "schedule": "Розклад",
+        "location": "Локація",
+        "latest-news": "Останні новини"
     },
     "location": {
         "vienna": "Відень",
@@ -65,6 +67,7 @@
         "december": "грудня"
     },
     "date_format_full": "{{day}} {{monthGenitive}}, {{weekday}} {{time}}",
+    "date_format_short": "{{day}} {{monthGenitive}} {{year}}",
     "primeng": {
         "dayNamesMin": ["Нд", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"]
     }

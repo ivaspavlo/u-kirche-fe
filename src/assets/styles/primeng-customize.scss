@@ -1,22 +1,31 @@
 @use 'mixins';
 
+// White variation of the outlined button, for dark backgrounds
+.p-button.button-white {
+  --p-button-outlined-primary-color: var(--white);
+  --p-button-outlined-primary-border-color: var(--white);
+  --p-button-outlined-primary-hover-background: rgba(255, 255, 255, 0.12);
+  --p-button-outlined-primary-active-background: rgba(255, 255, 255, 0.24);
+  --p-button-primary-focus-ring-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.4);
+}
+
 .ddl {
-    display: flex;
+  display: flex;
 
-    &.p-select {
-        border: 0;
-        background-color: transparent;
-    }
+  &.p-select {
+    border: 0;
+    background-color: transparent;
+  }
 
-    // Make icon component smaller and change color
-    .p-select-dropdown {
-        width: 1rem;
-        color: var(--white);
-    }
+  // Make icon component smaller and change color
+  .p-select-dropdown {
+    width: 1rem;
+    color: var(--white);
+  }
 
-    // Adjust the size of the dropdown icon
-    .p-select-dropdown-icon {
-        width: 0.75rem;
-        height: 0.75rem;
-    }
+  // Adjust the size of the dropdown icon
+  .p-select-dropdown-icon {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
 }

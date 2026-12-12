@@ -5,27 +5,29 @@ import { Select } from 'primeng/select';
 import { DialogModule } from 'primeng/dialog';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
-import { SOCIAL_ITEMS } from '@app/constants';
+import { ContentApiService } from '@app/services/api/content-api.service';
 
 import { LanguageOptions, NavButtons } from './header.constant';
 import { ILangDropdownOption } from './header.interfaces';
-import { HamburgerComponent } from '../hamburger/hamburger.component';
+
+import { HamburgerComponent } from '../partials/hamburger/hamburger.component';
+import { SocialComponent } from '../partials/social/social.component';
 
 @Component({
     selector: 'app-header',
-    imports: [FormsModule, Button, Select, DialogModule, TranslatePipe, HamburgerComponent],
+    imports: [FormsModule, Button, Select, DialogModule, TranslatePipe, HamburgerComponent, SocialComponent],
     templateUrl: './header.component.html',
     styleUrl: './header.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class HeaderComponent {
     readonly #translateService: TranslateService = inject(TranslateService);
+    readonly #contentApiService = inject(ContentApiService);
 
     protected selectedLanguage = LanguageOptions[0];
     protected navButtons = NavButtons;
     protected dropdownOptions = LanguageOptions;
     protected isHamburgerMenuVisible = false;
-    protected socialItems = SOCIAL_ITEMS;
 
     ngOnInit(): void {
         this.#initSelectedLanguage(this.#translateService.currentLang);
@@ -36,7 +38,10 @@ export class HeaderComponent {
     }
 
     protected onDonate(): void {
-        console.log('Donate button clicked');
+        this.#contentApiService.getContent().subscribe({
+            next: (content) => console.log('GET /content response:', content),
+            error: (error: unknown) => console.error('GET /content failed:', error)
+        });
     }
 
     protected onUseLanguage(option: ILangDropdownOption): void {

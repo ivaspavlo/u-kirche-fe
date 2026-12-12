@@ -5,11 +5,20 @@
  * @type {import("prettier").Config}
  */
 const config = {
-  trailingComma: 'none',
-  tabWidth: 4,
-  semi: true,
-  singleQuote: true,
-  printWidth: 120
+    trailingComma: 'none',
+    tabWidth: 4,
+    useTabs: false,
+    semi: true,
+    singleQuote: true,
+    printWidth: 120,
+    overrides: [
+        {
+            files: ['*.html', '*.scss'],
+            options: {
+                tabWidth: 2
+            }
+        }
+    ]
 };
 
 module.exports = config;

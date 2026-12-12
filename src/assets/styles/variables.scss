@@ -1,19 +1,19 @@
 :root {
-    // Colors
-    --white: #fff;
-    --accent-yellow: #eed76f;
+  // Colors
+  --white: #fff;
+  --black: #21110d;
+  --accent-yellow: #eed76f;
+  --accent-brown: #957b4f;
 
-    // Transitions
-    --normal-transition: 0.3s;
+  // Transitions
+  --normal-transition: 0.3s;
 
-    // Dimensions
-    --header-min-width: 400px;
-    --header-min-height: 96px;
+  // Dimensions
+  --header-min-height: 96px;
 
-    // Z-indexes
-    --z-header: 100;
+  // Border radii
+  --radius-card: 8px;
 
-    // Font-sizes
-    --fs-xxl: 2.375rem;
-    --fs-xl: 1.375rem;
+  // Z-indexes
+  --z-header: 100;
 }
