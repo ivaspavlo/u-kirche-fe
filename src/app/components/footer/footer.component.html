@@ -1,0 +1,125 @@
+<footer class="footer">
+  <div class="footer-mobile">
+    <div class="footer-mobile__title">
+      <ng-container *ngTemplateOutlet="footerTitle"></ng-container>
+    </div>
+
+    <div class="footer-mobile__sections">
+      <ng-container *ngTemplateOutlet="footerContacts"></ng-container>
+
+      <ng-container *ngTemplateOutlet="footerLastUpdates"></ng-container>
+
+      <ng-container *ngTemplateOutlet="footerSocial"></ng-container>
+
+      <app-church-links class="footer-mobile__church-links"></app-church-links>
+    </div>
+  </div>
+
+  <div class="footer-desktop">
+    <div class="container">
+      <div class="footer-desktop__title">
+        <ng-container *ngTemplateOutlet="footerTitle"></ng-container>
+      </div>
+
+      <div class="footer-desktop__sections">
+        <div class="footer-desktop__columns">
+          <ng-container *ngTemplateOutlet="footerContacts"></ng-container>
+
+          <ng-container *ngTemplateOutlet="footerLastUpdates"></ng-container>
+
+          <ng-container *ngTemplateOutlet="footerSocial"></ng-container>
+        </div>
+
+        <app-church-links class="footer-desktop__church-links"></app-church-links>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-copyright">
+    <p class="container">
+      <span>{{ 'footer.copyright' | translate: { currentYear: currentYear } }}</span>
+    </p>
+  </div>
+</footer>
+
+<ng-template #footerTitle>
+  <img src="assets/img/u-kirche-logo.svg" alt="Ukrainian Orthodox Church logo" class="footer-title__logo" />
+
+  <h2 class="footer-title__heading">
+    <p>{{ 'hero.title.first' | translate }}</p>
+    <p>{{ 'hero.title.second' | translate }}</p>
+  </h2>
+</ng-template>
+
+<ng-template #footerContacts>
+  <div class="footer-contacts">
+    <h3 class="footer-section-title">{{ 'footer.contacts-title' | translate }}</h3>
+
+    <ul>
+      @for (item of contacts; track $index) {
+        <ng-container *ngTemplateOutlet="footerItem; context: { $implicit: item }"></ng-container>
+      }
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #footerLastUpdates>
+  <div class="footer-last-updates">
+    <h3 class="footer-section-title">{{ 'footer.lastUpdates' | translate }}</h3>
+
+    <ul>
+      @for (item of lastUpdates; track $index) {
+        <ng-container *ngTemplateOutlet="footerItem; context: { $implicit: item }"></ng-container>
+      }
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #footerSocial>
+  <div class="footer-social">
+    <h3 class="footer-section-title">{{ 'footer.social' | translate }}</h3>
+
+    <ul>
+      @for (item of social; track $index) {
+        <ng-container *ngTemplateOutlet="footerItem; context: { $implicit: item }"></ng-container>
+      }
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #footerItem let-item>
+  <li class="footer-item">
+    @if (item.icon) {
+      <i
+        class="footer-item__icon pi"
+        [class]="item.icon"
+        [class.footer-item__icon--large]="item.iconSize === 'large'"
+        aria-hidden="true"
+      ></i>
+    } @else if (item.hasDot) {
+      <span class="footer-item__dot" aria-hidden="true"></span>
+    }
+
+    @if (item.href) {
+      <a class="footer-item__text" [href]="item.href">
+        <ng-container *ngTemplateOutlet="footerItemText; context: { $implicit: item }"></ng-container>
+      </a>
+    } @else {
+      <div class="footer-item__text">
+        <ng-container *ngTemplateOutlet="footerItemText; context: { $implicit: item }"></ng-container>
+      </div>
+    }
+  </li>
+</ng-template>
+
+<ng-template #footerItemText let-item>
+  <span>{{ item.label | localize }}</span>
+
+  @if (item.subtitle) {
+    <small class="footer-item__subtitle">{{ item.subtitle | localize }}</small>
+  }
+
+  @if (item.date) {
+    <small class="footer-item__subtitle">{{ formatDate(item.date) }}</small>
+  }
+</ng-template>

@@ -1,0 +1,11 @@
+<ul class="church-links">
+  @for (item of items; track item.label) {
+    <li>
+      <a [href]="item.href" target="_blank" rel="noopener noreferrer" class="church-links__item">
+        <img [src]="item.img" alt="" class="church-links__logo" />
+
+        <h3 class="footer-section-title church-links__title">{{ item.label | translate }}</h3>
+      </a>
+    </li>
+  }
+</ul>

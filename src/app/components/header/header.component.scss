@@ -101,8 +101,8 @@
     gap: 1rem;
 
     > .ddl {
-      --p-select-color: var(--black);
-      --white: var(--black); // The shared dropdown arrow uses this token.
+      --p-select-color: var(--dark-brown);
+      --white: var(--dark-brown); // The shared dropdown arrow uses this token.
 
       @include mixins.md {
         --p-select-color: inherit;

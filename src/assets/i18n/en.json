@@ -6,6 +6,16 @@
         "contact": "Contacts",
         "donate": "Donate"
     },
+    "footer": {
+        "copyright": "© {{ currentYear }} Ukrainian Orthodox Church in Vienna",
+        "contacts-title": "Our contacts",
+        "lastUpdates": "Latest on the website",
+        "social": "We are online"
+    },
+    "church-links": {
+        "patriarchy": "Ecumenical Patriarchate",
+        "metropolis": "Metropolis of Austria"
+    },
     "hero": {
         "title": {
             "first": "Ukrainian Orthodox Parish of Saints",
