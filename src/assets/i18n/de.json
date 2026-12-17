@@ -6,6 +6,16 @@
         "contact": "Kontakte",
         "donate": "Spenden"
     },
+    "footer": {
+        "copyright": "© {{ currentYear }} Ukrainische Orthodoxe Kirche in Wien",
+        "contacts-title": "Unsere Kontakte",
+        "lastUpdates": "Neu auf der Website",
+        "social": "Wir sind online"
+    },
+    "church-links": {
+        "patriarchy": "Ökumenisches Patriarchat",
+        "metropolis": "Metropolis von Austria"
+    },
     "hero": {
         "title": {
             "first": "Ukrainische Orthodoxe Pfarrei der Heiligen",

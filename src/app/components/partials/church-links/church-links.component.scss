@@ -1,0 +1,26 @@
+.church-links {
+  display: flex;
+  gap: 2rem;
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__logo {
+    width: auto;
+    height: 75px;
+  }
+
+  &__title {
+    // One word per line
+    width: min-content;
+    margin: 1rem 0 0;
+    line-height: 1.5rem;
+    transition: var(--normal-transition) ease-in-out;
+  }
+
+  &__item:hover &__title {
+    color: var(--accent-yellow);
+  }
+}

@@ -9,6 +9,15 @@
   --p-button-primary-focus-ring-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.4);
 }
 
+// Viber has no PrimeIcons glyph: the SVG is used as a mask, so it follows the color and font-size like `pi` icons
+.pi-viber {
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  mask: url('/assets/img/viber.svg') center / contain no-repeat;
+}
+
+// Dropdown list (DDL) customization
 .ddl {
   display: flex;
 

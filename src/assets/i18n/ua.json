@@ -6,6 +6,16 @@
         "contact": "Контакти",
         "donate": "Пожертва"
     },
+    "footer": {
+        "copyright": "© {{ currentYear }} Українська Православна Церква у Відні",
+        "contacts-title": "Наші контакти",
+        "lastUpdates": "Останнє на сайті",
+        "social": "Ми онлайн"
+    },
+    "church-links": {
+        "patriarchy": "Вселенська Патріархія",
+        "metropolis": "Митрополія Австрії"
+    },
     "hero": {
         "title": {
             "first": "Українська Православна Парафія Святих",
